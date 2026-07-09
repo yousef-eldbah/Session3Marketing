@@ -32,7 +32,6 @@
             --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
             --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
             --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --sidebar-width: 280px;
         }
 
         [data-theme="light"] {
@@ -135,26 +134,6 @@
             gap: 1rem;
         }
 
-        .mode-toggle-btn {
-            background: var(--bg-tertiary);
-            border: 1px solid var(--card-border);
-            color: var(--text-primary);
-            padding: 0.5rem 1rem;
-            border-radius: 30px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: var(--transition-smooth);
-        }
-
-        .mode-toggle-btn:hover {
-            border-color: var(--accent-primary);
-            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
-        }
-
         .theme-switch {
             background: none;
             border: none;
@@ -171,176 +150,96 @@
 
         /* --- Main Layout --- */
         .app-container {
-            display: flex;
             flex: 1;
-            position: relative;
-        }
-
-        /* --- Sidebar Navigation --- */
-        aside {
-            width: var(--sidebar-width);
-            background: var(--bg-secondary);
-            border-left: 1px solid var(--card-border);
-            height: calc(100vh - 70px);
-            position: sticky;
-            top: 70px;
-            overflow-y: auto;
-            padding: 1.5rem 1rem;
-            transition: var(--transition-smooth);
-            z-index: 90;
-        }
-
-        .sidebar-title {
-            font-size: 0.85rem;
-            font-weight: bold;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            padding-right: 0.5rem;
-        }
-
-        .sidebar-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .sidebar-item button {
             width: 100%;
-            background: none;
-            border: none;
-            text-align: right;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .sidebar-item button:hover {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
-        }
-
-        .sidebar-item.active button {
-            background: var(--accent-gradient);
-            color: #0b0f19;
-            font-weight: bold;
-            box-shadow: var(--shadow-md);
-        }
-
-        .sidebar-item .slide-num {
-            font-size: 0.75rem;
-            opacity: 0.8;
-            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         /* --- Main Content Area --- */
         main {
-            flex: 1;
-            padding: 2rem;
-            overflow-y: auto;
-            background-color: var(--bg-primary);
-            position: relative;
-        }
-
-        /* --- Presentation Slide View --- */
-        .presentation-view {
-            max-width: 1000px;
+            width: 100%;
+            max-width: 960px;
             margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
+            padding: 2rem 1.5rem 4rem;
+            background-color: var(--bg-primary);
         }
 
-        .slide-card {
+        /* --- Page Hero --- */
+        .page-hero {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 3rem;
-            min-height: 500px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
+            border-radius: 20px;
             box-shadow: var(--shadow-lg);
             backdrop-filter: blur(10px);
+        }
+
+        .page-hero h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .page-hero p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* --- Horizontal Table of Contents --- */
+        .content-toc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            position: sticky;
+            top: 72px;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .content-toc a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            background: var(--bg-tertiary);
+            border: 1px solid transparent;
             transition: var(--transition-smooth);
-            animation: fadeIn 0.5s ease-out;
+            white-space: nowrap;
+        }
+
+        .content-toc a:hover,
+        .content-toc a.active {
+            color: #0b0f19;
+            background: var(--accent-gradient);
+            border-color: transparent;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .content-toc .toc-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem;
+            opacity: 0.85;
         }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        .slide-header {
-            margin-bottom: 2rem;
-            border-bottom: 2px solid var(--card-border);
-            padding-bottom: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .slide-header h2 {
-            font-size: 2rem;
-            font-weight: 800;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .slide-header .slide-indicator {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: bold;
-            color: var(--accent-primary);
-            font-size: 1.1rem;
-            background: rgba(0, 242, 254, 0.1);
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 242, 254, 0.2);
-        }
-
-        .slide-body {
-            font-size: 1.25rem;
-            line-height: 1.8;
-            color: var(--text-primary);
-            flex: 1;
-        }
-
-        .slide-body p {
-            margin-bottom: 1.5rem;
-        }
-
-        .slide-body ul {
-            margin-right: 2rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .slide-body li {
-            position: relative;
-            list-style: none;
-            padding-right: 1.5rem;
-        }
-
-        .slide-body li::before {
-            content: "✦";
-            color: var(--accent-primary);
-            position: absolute;
-            right: 0;
-            top: 0;
         }
 
         /* Highlighted Blocks */
@@ -380,104 +279,22 @@
             gap: 0.5rem;
         }
 
-        /* Slide Footer Navigation */
-        .slide-navigation {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 1rem;
-        }
-
-        .nav-btn {
-            background: var(--bg-secondary);
-            border: 1px solid var(--card-border);
-            color: var(--text-primary);
-            padding: 0.75rem 1.5rem;
-            border-radius: 30px;
-            font-family: inherit;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: var(--transition-smooth);
-        }
-
-        .nav-btn:hover:not(:disabled) {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-            background: var(--bg-tertiary);
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
-        }
-
-        .nav-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        /* Expandable Speaker Notes */
-        .speaker-notes-drawer {
-            background: var(--bg-secondary);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow-md);
-        }
-
-        .drawer-header {
-            background: var(--bg-tertiary);
-            padding: 1rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .drawer-header h3 {
-            font-size: 1rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: var(--accent-primary);
-        }
-
-        .drawer-content {
-            padding: 1.5rem;
-            font-size: 1.05rem;
-            line-height: 1.8;
-            border-top: 1px solid var(--card-border);
-            display: none;
-        }
-
-        .drawer-content.open {
-            display: block;
-            animation: slideDown 0.3s ease-out;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- Study Guide Mode View --- */
+        /* --- Study Guide View (Full Page) --- */
         .study-guide-view {
-            max-width: 900px;
-            margin: 0 auto;
-            display: none;
+            display: flex;
             flex-direction: column;
-            gap: 4rem;
+            gap: 2.5rem;
         }
 
         .guide-section {
-            scroll-margin-top: 90px;
+            scroll-margin-top: 140px;
             background: var(--bg-secondary);
             border: 1px solid var(--card-border);
             border-radius: 16px;
             padding: 2.5rem;
             box-shadow: var(--shadow-md);
             position: relative;
+            animation: fadeIn 0.5s ease-out;
         }
 
         .guide-section::before {
@@ -497,6 +314,25 @@
             color: var(--text-primary);
             border-bottom: 1px solid var(--card-border);
             padding-bottom: 0.75rem;
+        }
+
+        .guide-section p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .guide-section ul {
+            margin-right: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .guide-section li {
+            line-height: 1.7;
+            color: var(--text-primary);
         }
 
         .guide-section h3 {
@@ -1135,63 +971,45 @@
 
             header {
                 padding: 1rem;
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .controls-group {
-                width: 100%;
-                justify-content: space-between;
-            }
-
-            .app-container {
-                flex-direction: column;
-            }
-
-            aside {
-                width: 100%;
-                height: auto;
-                position: relative;
-                top: 0;
-                border-left: none;
-                border-bottom: 1px solid var(--card-border);
-                display: none; /* Can be toggled if needed */
-            }
-
-            aside.mobile-open {
-                display: block;
             }
 
             main {
-                padding: 1rem;
+                padding: 1rem 1rem 3rem;
             }
 
-            .slide-card {
+            .page-hero {
+                padding: 1.5rem 1rem;
+            }
+
+            .page-hero h2 {
+                font-size: 1.35rem;
+            }
+
+            .content-toc {
+                top: 64px;
+                padding: 0.75rem;
+                gap: 0.4rem;
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            .content-toc a {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.7rem;
+            }
+
+            .guide-section {
                 padding: 1.5rem;
-                min-height: auto;
+                scroll-margin-top: 120px;
             }
 
-            .slide-header h2 {
-                font-size: 1.5rem;
+            .guide-section h2 {
+                font-size: 1.35rem;
             }
 
             .diagram-grid {
                 grid-template-columns: 1fr;
-            }
-        }
-
-        .hamburger-menu {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        @media (max-width: 768px) {
-            .hamburger-menu {
-                display: block;
             }
         }
     </style>
@@ -1201,9 +1019,6 @@
     <!-- Header Section -->
     <header>
         <div class="header-logo">
-            <button class="hamburger-menu" onclick="toggleMobileSidebar()" aria-label="القائمة">
-                <i class="fa-solid fa-bars"></i>
-            </button>
             <i class="fa-solid fa-bullseye"></i>
             <div>
                 <h1>أساسيات الاستراتيجية التسويقية</h1>
@@ -1212,10 +1027,6 @@
             <span>السيشن 3</span>
         </div>
         <div class="controls-group">
-            <button class="mode-toggle-btn" id="modeSwitchBtn" onclick="toggleAppMode()">
-                <i class="fa-solid fa-chalkboard-user"></i>
-                <span id="modeBtnText">طريقة عرض السلايدات</span>
-            </button>
             <button class="theme-switch" onclick="toggleTheme()" aria-label="تغيير المظهر">
                 <i class="fa-solid fa-moon" id="themeIcon"></i>
             </button>
@@ -1223,60 +1034,30 @@
     </header>
 
     <div class="app-container">
-        
-        <!-- Sidebar Menu -->
-        <aside id="appSidebar">
-            <div class="sidebar-title">محتوى السيشن</div>
-            <ul class="sidebar-list">
-                <li class="sidebar-item active" data-slide="0"><button onclick="goToSlide(0)"><span>المراجعة السريعة</span><span class="slide-num">01</span></button></li>
-                <li class="sidebar-item" data-slide="1"><button onclick="goToSlide(1)"><span>يعني إيه استراتيجية؟</span><span class="slide-num">02</span></button></li>
-                <li class="sidebar-item" data-slide="2"><button onclick="goToSlide(2)"><span>الاستراتيجية ضد الخطة</span><span class="slide-num">03</span></button></li>
-                <li class="sidebar-item" data-slide="3"><button onclick="goToSlide(3)"><span>خطوات بناء الاستراتيجية</span><span class="slide-num">04</span></button></li>
-                <li class="sidebar-item" data-slide="4"><button onclick="goToSlide(4)"><span>دراسة السوق (Research)</span><span class="slide-num">05</span></button></li>
-                <li class="sidebar-item" data-slide="5"><button onclick="goToSlide(5)"><span>تحليل المنافسين (Competitor)</span><span class="slide-num">06</span></button></li>
-                <li class="sidebar-item" data-slide="6"><button onclick="goToSlide(6)"><span>تحليل SWOT المتقدم</span><span class="slide-num">07</span></button></li>
-                <li class="sidebar-item" data-slide="7"><button onclick="goToSlide(7)"><span>الميزة الفريدة (USP)</span><span class="slide-num">08</span></button></li>
-                <li class="sidebar-item" data-slide="8"><button onclick="goToSlide(8)"><span>التموضع (Positioning)</span><span class="slide-num">09</span></button></li>
-                <li class="sidebar-item" data-slide="9"><button onclick="goToSlide(9)"><span>الأهداف الذكية (SMART)</span><span class="slide-num">10</span></button></li>
-                <li class="sidebar-item" data-slide="10"><button onclick="goToSlide(10)"><span>قنوات التسويق (Channels)</span><span class="slide-num">11</span></button></li>
-                <li class="sidebar-item" data-slide="11"><button onclick="goToSlide(11)"><span>دراسة حالة: Graphico</span><span class="slide-num">12</span></button></li>
-                <li class="sidebar-item" data-slide="12"><button onclick="goToSlide(12)"><span>النشاط العملي (Activity)</span><span class="slide-num">13</span></button></li>
-                <li class="sidebar-item" data-slide="13"><button onclick="goToSlide(13)"><span>الملخص والواجب العملي</span><span class="slide-num">14</span></button></li>
-            </ul>
-        </aside>
-
-        <!-- Main Workspace -->
         <main>
-            
-            <!-- VIEW 1: Presentation Mode (Interactive Slide Deck) -->
-            <div class="presentation-view" id="presentationView">
-                <div class="slide-card" id="activeSlideCard">
-                    <!-- Current Slide Content will be dynamically inserted here -->
-                </div>
 
-                <div class="slide-navigation">
-                    <button class="nav-btn" id="prevSlideBtn" onclick="changeSlide(-1)">
-                        <i class="fa-solid fa-arrow-right"></i> السابق
-                    </button>
-                    <div style="font-family: 'Plus Jakarta Sans'; font-weight: bold; color: var(--text-secondary);" id="slideNumberIndicator">1 / 14</div>
-                    <button class="nav-btn" id="nextSlideBtn" onclick="changeSlide(1)">
-                        التالي <i class="fa-solid fa-arrow-left"></i>
-                    </button>
-                </div>
-
-                <!-- Interactive Speaker/Study Notes Drawer -->
-                <div class="speaker-notes-drawer">
-                    <div class="drawer-header" onclick="toggleDrawer()">
-                        <h3><i class="fa-solid fa-lightbulb"></i> شرح إضافي وتفاصيل للمحاضر والطلبة</h3>
-                        <i class="fa-solid fa-chevron-down" id="drawerChevron"></i>
-                    </div>
-                    <div class="drawer-content" id="drawerContent">
-                        <!-- Notes content will be dynamic based on current slide -->
-                    </div>
-                </div>
+            <div class="page-hero">
+                <h2>دليل السيشن الثالثة الشامل</h2>
+                <p>كل محتوى الاستراتيجية التسويقية معروض أمامك — مرّر للأسفل واقرأ كل قسم بالترتيب</p>
             </div>
 
-            <!-- VIEW 2: Study Guide Mode (Comprehensive Textbook Layout) -->
+            <nav class="content-toc" id="contentToc">
+                <a href="#guide-sec-0"><span class="toc-num">01</span> مراجعة</a>
+                <a href="#guide-sec-1"><span class="toc-num">02</span> الاستراتيجية</a>
+                <a href="#guide-sec-2"><span class="toc-num">03</span> استراتيجية vs خطة</a>
+                <a href="#guide-sec-3"><span class="toc-num">04</span> خطوات البناء</a>
+                <a href="#guide-sec-4"><span class="toc-num">05</span> دراسة السوق</a>
+                <a href="#guide-sec-5"><span class="toc-num">06</span> المنافسين</a>
+                <a href="#guide-sec-6"><span class="toc-num">07</span> SWOT</a>
+                <a href="#guide-sec-7"><span class="toc-num">08</span> USP</a>
+                <a href="#guide-sec-8"><span class="toc-num">09</span> التموضع</a>
+                <a href="#guide-sec-9"><span class="toc-num">10</span> SMART</a>
+                <a href="#guide-sec-10"><span class="toc-num">11</span> القنوات</a>
+                <a href="#guide-sec-11"><span class="toc-num">12</span> Graphico</a>
+                <a href="#guide-sec-12"><span class="toc-num">13</span> النشاط</a>
+                <a href="#guide-sec-13"><span class="toc-num">14</span> الواجب</a>
+            </nav>
+
             <div class="study-guide-view" id="studyGuideView">
                 <!-- Content generated dynamically or structured in index.html -->
                 <div class="guide-section" id="guide-sec-0">
@@ -1852,439 +1633,37 @@
 
     <!-- JavaScript logic -->
     <script>
-        // Data Structures for slide deck content
-        const slidesData = [
-            {
-                title: "مراجعة وتنشيط الذاكرة",
-                content: `
-                    <p style="font-size: 1.4rem; font-weight: bold; margin-bottom: 2rem; color: var(--accent-primary);">قبل ما نبدأ نبني الاستراتيجية التسويقية، لازم نراجع المفاهيم الأساسية اللي اتعلمناها:</p>
-                    <ul style="gap: 1.25rem;">
-                        <li><strong>يعني إيه Marketing بالظبط؟</strong> مش مجرد إعلان، هو دراسة احتياجات العميل وتلبيتها بشكل مربح.</li>
-                        <li><strong>مين هو الـ Target Audience؟</strong> فئة محددة من الناس منتجك أو خدمتك معمولة ليهم.</li>
-                        <li><strong>ليه لازم نعمل Persona؟</strong> عشان تتخيل عميلك الحقيقي بملامحه وظروفه وتعرف توجهله الكلام.</li>
-                        <li><strong>ليه بحدد العميل قبل الإعلان؟</strong> عشان متصرفش ميزانيتك على ناس غير مهتمة.</li>
-                    </ul>
-                    <div class="marketing-tip-box">
-                        <h4><i class="fa-solid fa-lightbulb"></i> معلومة للمسوق المحترف:</h4>
-                        بدء حملة تسويقية بدون تحديد الـ Persona والـ Target Audience بدقة يشبه رمي سهام في غرفة مظلمة على أمل إصابة الهدف بالصدفة!
-                    </div>
-                `,
-                notes: `
-                    <strong>كيف تدير هذا الجزء من المحاضرة؟</strong>
-                    <br>1. اسأل الطلبة الأسئلة دي وخليهم يجاوبوا بنفسهم ويسردوا أمثلة من اللي اتعلموه في السيشن اللي فاتت.
-                    <br>2. ركز على إن التسويق بيبدأ بدراسة السوق والعميل أولاً، وبناء الاستراتيجية بيحتاج الأساسيات دي تكون واضحة.
-                    <br>3. استخدم بطاقات المراجعة التفاعلية الموجودة في "الدليل الدراسي الشامل" لتوضيح الفروق.
-                `
-            },
-            {
-                title: "ما هي الاستراتيجية التسويقية؟",
-                content: `
-                    <p style="font-size: 1.3rem; line-height: 1.8;"><strong>الاستراتيجية التسويقية (Marketing Strategy):</strong> هي البوصلة أو مسار فكري طويل الأجل اللي هتمشي عليه عشان تحقق أهداف البيزنس.</p>
-                    <p style="margin-top: 1rem;">الاستراتيجية بتجاوب على أسئلة أساسية:</p>
-                    <ul>
-                        <li>هتبيع لمين؟ (الجمهور المستهدف)</li>
-                        <li>هتبيع إيه؟ (القيمة المضافة)</li>
-                        <li>ليه الناس تشتري منك؟ (الميزة التنافسية)</li>
-                        <li>هتسوق فين؟ (القنوات التسويقية)</li>
-                    </ul>
-                    <div class="example-box">
-                        <h4><i class="fa-solid fa-route"></i> مثال بسيط للتوضيح:</h4>
-                        لو مسافر من <strong>كفر الشيخ للقاهرة</strong>:
-                        <br><strong>الهدف:</strong> هو الوصول للقاهرة.
-                        <br><strong>الاستراتيجية:</strong> هتمشي طريق زراعي زحمة وتفاصيل كتير بس مباشر؟ ولا طريق حر سريع؟ هتركب عربيتك الخاصة وتكلف أكتر؟ ولا قطر مريح ومحدد المواعيد؟
-                    </div>
-                `,
-                notes: `
-                    <strong>نصائح للشرح:</strong>
-                    <br>1. اربط فكرة الاستراتيجية بـ "التفكير ورسم الاتجاه".
-                    <br>2. اسأل الطلبة: لو فتحنا براند قهوة، إيه الفرق بين فكرة "إزاي هنوصل للناس" (استراتيجية) وفكرة "هنزل كام بوست النهاردة" (تنفيذ خطة)؟
-                `
-            },
-            {
-                title: "الاستراتيجية ضد الخطة التسويقية",
-                content: `
-                    <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
-                        <div style="background: rgba(0,242,254,0.05); border: 1px solid var(--card-border); padding: 1.5rem; border-radius: 8px;">
-                            <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem; font-weight: 800;"><i class="fa-solid fa-brain"></i> الاستراتيجية (Strategy) = التفكير والتوجه</h4>
-                            <p>بتجاوب على أسئلة: <strong>ماذا؟</strong> و <strong>لماذا؟</strong></p>
-                            <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.5rem;">مثال: "هنستهدف أصحاب الشركات الناشئة لتقديم ميديا احترافية."</p>
-                        </div>
-                        <div style="background: rgba(245,158,11,0.05); border: 1px solid var(--card-border); padding: 1.5rem; border-radius: 8px;">
-                            <h4 style="color: var(--accent-warning); margin-bottom: 0.5rem; font-weight: 800;"><i class="fa-solid fa-list-check"></i> الخطة (Plan) = التنفيذ والخطوات</h4>
-                            <p>بتجاوب على أسئلة: <strong>متى؟</strong> و <strong>أين؟</strong> و <strong>من؟</strong> و <strong>بكم؟</strong></p>
-                            <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.5rem;">مثال: "هننزل 15 بوست على إنستجرام، وهنعمل إعلان بـ 10000 جنيه خلال شهر نوفمبر."</p>
-                        </div>
-                    </div>
-                    <div class="marketing-tip-box">
-                        <h4><i class="fa-solid fa-lightbulb"></i> قاعدة ذهبية:</h4>
-                        الاستراتيجية بدون خطة هي مجرد أحلام، والخطة بدون استراتيجية هي مجرد عشوائية وهدر للميزانية!
-                    </div>
-                `,
-                notes: `
-                    <strong>تفاعل مع الطلاب:</strong>
-                    <br>1. خليهم يلعبوا اللعبة التفاعلية في الدليل الدراسي لتأكيد الفهم.
-                    <br>2. وضح لهم أن الاستراتيجية هي الإطار العام اللي مستحيل يتغير كل أسبوع، بينما الخطة مرنة وبتتغير حسب النتائج والظروف.
-                `
-            },
-            {
-                title: "خطوات بناء الاستراتيجية التسويقية",
-                content: `
-                    <p style="margin-bottom: 1.5rem;">عشان تعمل استراتيجية متكاملة لبيزنس، لازم تمشي بخطوات مرتبة بتسلم بعضها بالترتيب ده:</p>
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 450px; margin: 0 auto;">
-                        <div style="background: var(--bg-tertiary); padding: 0.5rem 1rem; border-radius: 6px; text-align: center; font-weight: bold; border: 1px solid var(--card-border);">دراسة السوق (Market Research)</div>
-                        <div style="text-align: center; color: var(--accent-primary); font-size: 0.8rem;">↓</div>
-                        <div style="background: var(--bg-tertiary); padding: 0.5rem 1rem; border-radius: 6px; text-align: center; font-weight: bold; border: 1px solid var(--card-border);">تحليل المنافسين (Competitor Analysis)</div>
-                        <div style="text-align: center; color: var(--accent-primary); font-size: 0.8rem;">↓</div>
-                        <div style="background: var(--bg-tertiary); padding: 0.5rem 1rem; border-radius: 6px; text-align: center; font-weight: bold; border: 1px solid var(--card-border);">تحليل SWOT Analysis</div>
-                        <div style="text-align: center; color: var(--accent-primary); font-size: 0.8rem;">↓</div>
-                        <div style="background: var(--bg-tertiary); padding: 0.5rem 1rem; border-radius: 6px; text-align: center; font-weight: bold; border: 1px solid var(--card-border);">الميزة الفريدة (USP) والتموضع (Positioning)</div>
-                        <div style="text-align: center; color: var(--accent-primary); font-size: 0.8rem;">↓</div>
-                        <div style="background: var(--bg-tertiary); padding: 0.5rem 1rem; border-radius: 6px; text-align: center; font-weight: bold; border: 1px solid var(--card-border);">وضع الأهداف الذكية (SMART Goals)</div>
-                        <div style="text-align: center; color: var(--accent-primary); font-size: 0.8rem;">↓</div>
-                        <div style="background: var(--bg-tertiary); padding: 0.5rem 1rem; border-radius: 6px; text-align: center; font-weight: bold; border: 1px solid var(--card-border);">تحديد قنوات التسويق والخطة التنفيذية</div>
-                    </div>
-                `,
-                notes: `
-                    <strong>توضيح التدفق:</strong>
-                    <br>1. اشرح للطلاب ليه بنبدأ بأبحاث السوق قبل ما نكتب الأهداف أو نختار القنوات.
-                    <br>2. لو معملناش دراسة سوق، مش هنعرف نحدد نقاط قوتنا وضعفنا بالنسبة للمنافسين (SWOT)، وبالتالي مش هنعرف نحدد ميزتنا التنافسية (USP).
-                `
-            },
-            {
-                title: "دراسة وأبحاث السوق (Market Research)",
-                content: `
-                    <p style="font-size: 1.3rem; margin-bottom: 1.5rem;"><strong>Market Research:</strong> هو جمع وتحليل المعلومات والبيانات اللي بتخص السوق لتقليل المخاطر واتخاذ قرارات مبنية على حقائق مش تخمينات.</p>
-                    <p>المعلومات الهامة اللي لازم تبحث عنها وتعرفها:</p>
-                    <ul>
-                        <li><strong>حجم السوق:</strong> عدد المشترين المحتملين.</li>
-                        <li><strong>الأسعار السائدة:</strong> المدى السعري للمنتجات المشابهة.</li>
-                        <li><strong>الفرص المتاحة:</strong> الثغرات اللي المنافسين مش مغطينها.</li>
-                        <li><strong>سلوك العميل:</strong> عادات الشراء واهتماماتهم والشكاوى الشائعة.</li>
-                    </ul>
-                    <div class="marketing-tip-box">
-                        <h4><i class="fa-solid fa-lightbulb"></i> نصيحة بحثية:</h4>
-                        يمكنك بدء دراسة السوق البسيطة من خلال استطلاعات الرأي على السوشيال ميديا، قراءة مراجعات العملاء للمنافسين على خرائط جوجل، ومراقبة منشورات المجموعات المهتمة بمجالك.
-                    </div>
-                `,
-                notes: `
-                    <strong>فكرة نشاط سريع:</strong>
-                    <br>اطرح مشروع "افتتاح مطعم أكل صحي بدايت كيتشن في كفر الشيخ".
-                    <br>اسأل الطلاب: إيه البيانات اللي محتاجين نجمعها من السوق قبل ما نأجر المحل؟ (عدد صالات الجيم، أسعار الوجبات الحالية، اهتمام الناس بالدايت، إلخ).
-                `
-            },
-            {
-                title: "تحليل ودراسة المنافسين",
-                content: `
-                    <p style="font-size: 1.3rem; margin-bottom: 1.5rem;">دراسة المنافسين بتساعدك تفهم معايير السوق وتشوف إيه اللي مخليهم ناجحين وإيه المشاكل اللي بيقعوا فيها عشان تتجنبها وتتفوق عليهم.</p>
-                    <p>جوانب تحليل المنافسين الأساسية:</p>
-                    <ul>
-                        <li>الأسعار وطرق الدفع وتسهيلات البيع.</li>
-                        <li>الهوية البصرية وأسلوب التصوير.</li>
-                        <li>طبيعة ونوع المحتوى اللي بينشروه وتفاعل الناس معاه.</li>
-                        <li>خدمة العملاء وسرعة الرد وحل المشاكل.</li>
-                    </ul>
-                    <div class="example-box">
-                        <h4><i class="fa-solid fa-cookie-bite"></i> مثال للتحليل المبدئي: براند "بـ لبن"</h4>
-                        لما تحلل صفحة <strong>بـ لبن</strong>، هتشوف طريقة تصوير الأكل المغرية والقريبة جداً (Close-up)، الألوان الصريحة (الأزرق والأبيض) المعبرة عن النظافة، وطريقة تسمية المنتجات الغريبة والمبتكرة اللي بتعمل تريند وتشد انتباه الشباب.
-                    </div>
-                `,
-                notes: `
-                    <strong>تفاصيل إضافية للشرح:</strong>
-                    <br>1. وضح للطلاب الفرق بين المنافس المباشر (بيبيع نفس منتجك لنفس العميل) والمنافس غير المباشر (بيحل نفس مشكلة العميل بمنتج مختلف، زي كافيه ومحل عصير قصب).
-                    <br>2. شجع الطلاب على فتح صفحات المنافسين وقراءة التعليقات السلبية عشان يعرفوا نقاط الضعف اللي يقدروا يستغلوها.
-                `
-            },
-            {
-                title: "مصفوفة SWOT Analysis",
-                content: `
-                    <p style="margin-bottom: 1rem;">أداة SWOT بتقسم العوامل المؤثرة على البيزنس لأربعة أقسام رئيسية:</p>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div style="background: rgba(16,185,129,0.1); padding: 1rem; border-radius: 8px; border-right: 3px solid var(--accent-success);">
-                            <h5 style="color: var(--accent-success); font-weight: bold;">S - نقاط القوة (Strengths)</h5>
-                            <p style="font-size: 0.95rem;">ميزات داخلية للشركة (جودة، فريق مميز، موقع ممتاز).</p>
-                        </div>
-                        <div style="background: rgba(239,68,68,0.1); padding: 1rem; border-radius: 8px; border-right: 3px solid var(--accent-danger);">
-                            <h5 style="color: var(--accent-danger); font-weight: bold;">W - نقاط الضعف (Weaknesses)</h5>
-                            <p style="font-size: 0.95rem;">تحديات ومشاكل داخلية (براند جديد، ميزانية محدودة).</p>
-                        </div>
-                        <div style="background: rgba(0,242,254,0.1); padding: 1rem; border-radius: 8px; border-right: 3px solid var(--accent-primary);">
-                            <h5 style="color: var(--accent-primary); font-weight: bold;">O - الفرص (Opportunities)</h5>
-                            <p style="font-size: 0.95rem;">ظروف ومؤثرات خارجية يمكن استغلالها (تريند جديد، تطور تقني).</p>
-                        </div>
-                        <div style="background: rgba(245,158,11,0.1); padding: 1rem; border-radius: 8px; border-right: 3px solid var(--accent-warning);">
-                            <h5 style="color: var(--accent-warning); font-weight: bold;">T - التهديدات (Threats)</h5>
-                            <p style="font-size: 0.95rem;">مخاطر وظروف خارجية قد تضر بالعمل (قوانين جديدة، غلاء أسعار).</p>
-                        </div>
-                    </div>
-                `,
-                notes: `
-                    <strong>الفرق الجوهري للتركيز عليه:</strong>
-                    <br>عوامل القوة والضعف (Internal) هي حاجات داخل البيزنس بتاعك وتقدر تتحكم فيها وتعدلها.
-                    <br>الفرص والتهديدات (External) هي حاجات برا البيزنس في البيئة المحيطة، مش هتقدر تتحكم فيها، لكن لازم تستعد ليها وتتعامل معاها بذكاء.
-                `
-            },
-            {
-                title: "الميزة البيعية الفريدة (USP)",
-                content: `
-                    <p style="font-size: 1.3rem; margin-bottom: 1.5rem;"><strong>Unique Selling Proposition:</strong> هي الحجة البيعية أو القيمة المميزة والفريدة اللي بتخلي العميل يختارك إنت ويسيب كل المنافسين.</p>
-                    <p>أمثلة عالمية ومحلية واضحة:</p>
-                    <ul style="gap: 0.75rem;">
-                        <li><strong>Apple:</strong> الابتكار، والسهولة المطلقة في الاستخدام.</li>
-                        <li><strong>Nike:</strong> تقديم الدعم والإلهام والتحفيز لكل رياضي.</li>
-                        <li><strong>Volvo:</strong> الأمان الفائق والحماية الكاملة للركاب.</li>
-                        <li><strong>Graphico:</strong> توفير كل الخدمات الإعلامية والإنتاجية في مكان واحد وبعقد واحد.</li>
-                    </ul>
-                `,
-                notes: `
-                    <strong>كيف تبسط هذا المفهوم للطلاب?</strong>
-                    <br>الـ USP مش مجرد كلمة حلوة أو شعار (Slogan)، هو ميزة حقيقية متجذرة في طريقة تشغيل البيزنس والخدمة نفسها. لو الـ USP بتاعك هو "أسرع توصيل"، لازم فعلاً يكون عندك أسطول دليفري سريع جداً وتدفع تعويض للعميل لو اتأخرت.
-                `
-            },
-            {
-                title: "التموضع ورسم الصورة الذهنية",
-                content: `
-                    <p style="font-size: 1.25rem; margin-bottom: 1.5rem;"><strong>Positioning:</strong> هي الصورة الذهنية والمكانة اللي البراند بيحجزها لنفسه في عقل العميل بالمقارنة مع المنافسين.</p>
-                    <p>أمثلة على التموضع الشهير:</p>
-                    <ul>
-                        <li><strong>Mercedes:</strong> بتتموضع كبراند للرفاهية والجاه الاجتماعي (Luxury).</li>
-                        <li><strong>Volvo:</strong> بتتموضع كبراند للسلامة والأمان العائلي (Safety).</li>
-                        <li><strong>Apple:</strong> بتتموضع كبراند للتميز والابتكار والفخامة التقنية.</li>
-                    </ul>
-                    <div class="marketing-tip-box">
-                        <h4><i class="fa-solid fa-comments"></i> سؤال تفاعلي للطلاب:</h4>
-                        لو بتعمل براند للقهوة في منطقتك، تحب الناس تفتكرك بإيه أول ما يسمعوا اسمك؟ (مثلاً: أرخص سعر؟ أفضل طعم وجودة؟ مكان هادي للمذاكرة؟).
-                    </div>
-                `,
-                notes: `
-                    <strong>نصائح للمحاضر:</strong>
-                    <br>1. اشرح للطلاب مفهوم "خريطة التموضع" (Perceptual Map) وكيف بنحدد إحداثيات السعر مقابل الجودة أو التميز.
-                    <br>2. خليهم يشوفوا المحاكاة التفاعلية لخريطة التموضع في التبويب الدراسي.
-                `
-            },
-            {
-                title: "الأهداف التسويقية الذكية (SMART)",
-                content: `
-                    <p style="margin-bottom: 1.5rem;">الأهداف العشوائية مبتحققش نجاح. الصياغة الصحيحة للهدف لازم تكون ذكية وتتبع نظام SMART:</p>
-                    <div style="display: grid; grid-template-columns: 1fr; gap: 0.75rem;">
-                        <div style="padding: 0.5rem 1rem; background: var(--bg-tertiary); border-radius: 6px; font-size: 1.05rem;">
-                            <strong>Specific (محدد):</strong> هدف واضح ومكتوب بدقة (وليس عشوائي).
-                        </div>
-                        <div style="padding: 0.5rem 1rem; background: var(--bg-tertiary); border-radius: 6px; font-size: 1.05rem;">
-                            <strong>Measurable (قابل للقياس):</strong> يحتوي على أرقام أو نسب لقياس التقدم.
-                        </div>
-                        <div style="padding: 0.5rem 1rem; background: var(--bg-tertiary); border-radius: 6px; font-size: 1.05rem;">
-                            <strong>Achievable (قابل للتحقيق):</strong> واقعي وممكن تنفيذه وليس مستحيلاً.
-                        </div>
-                        <div style="padding: 0.5rem 1rem; background: var(--bg-tertiary); border-radius: 6px; font-size: 1.05rem;">
-                            <strong>Relevant (ذو صلة):</strong> يخدم نمو البيزنس وأهدافه الاستراتيجية الكبرى.
-                        </div>
-                        <div style="padding: 0.5rem 1rem; background: var(--bg-tertiary); border-radius: 6px; font-size: 1.05rem;">
-                            <strong>Time-bound (محدد بوقت):</strong> له تاريخ بداية ونهاية واضح وديدلاين.
-                        </div>
-                    </div>
-                `,
-                notes: `
-                    <strong>أمثلة للمقارنة:</strong>
-                    <br>❌ هدف عشوائي: "عايز أكبر وأبيع كتير على السوشيال ميديا".
-                    <br>✅ هدف ذكي (SMART): "تحقيق 300 عميل محتمل لخدمات الميديا خلال شهر نوفمبر بميزانية إعلانية 5000 جنيه".
-                `
-            },
-            {
-                title: "قنوات التسويق (Marketing Channels)",
-                content: `
-                    <p style="margin-bottom: 1rem;">المنصة المناسبة بتعتمد على فئتك المستهدفة وطبيعة بيزنسك. الجدول ده بيساعدك تختار:</p>
-                    <ul style="gap: 0.8rem;">
-                        <li><strong>Facebook:</strong> للخدمات المحلية، التجارة الإلكترونية، استهداف الفئات الأكبر سناً.</li>
-                        <li><strong>Instagram:</strong> للمنتجات البصرية، المطاعم، الموضة، الفئات الشبابية.</li>
-                        <li><strong>TikTok:</strong> للوصول والانتشار السريع والجيل الجديد (الشباب والمراهقين).</li>
-                        <li><strong>LinkedIn:</strong> لاستهداف الشركات وأصحاب الأعمال والخدمات الاحترافية (B2B).</li>
-                        <li><strong>Google Search:</strong> للعملاء الذين يبحثون بنية شراء عالية جداً وفورية.</li>
-                        <li><strong>Email & WhatsApp:</strong> للمتابعة وإتمام الصفقات وبناء الولاء مع العملاء الحاليين.</li>
-                    </ul>
-                `,
-                notes: `
-                    <strong>فكرة للشرح:</strong>
-                    <br>ركز على فكرة إن التواجد في كل القنوات بدون استراتيجية محتوى واضحة بيشتت مجهودك. اختار منصة أو اتنين ركز عليهم في البداية حسب وجود عميلك، وبعد كدة ابدأ اتوسع بالتدريج.
-                `
-            },
-            {
-                title: "دراسة حالة تطبيقية: Graphico",
-                content: `
-                    <p style="margin-bottom: 1.5rem;">تعالوا نجمع كل الخطوات دي ونطبقها على مشروع <strong>Graphico</strong> للإنتاج الفني والميديا:</p>
-                    <div style="background: rgba(0, 242, 254, 0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--card-border);">
-                        <p><strong>العميل المستهدف:</strong> الشركات وأصحاب المطاعم الكبرى اللي محتاجين براندينج وفيديوهات بجودة سينمائية.</p>
-                        <p><strong>نقاط القوة:</strong> فريق عمل متكامل (مصورين، مصممين، مسوقين)، ومعدات احترافية حديثة.</p>
-                        <p><strong>الـ USP:</strong> "كل خدمات الميديا والإنتاج في مكان واحد بجودة فائقة وبعقد سنوي موحد لتوفير وقتك وتشتتك."</p>
-                        <p><strong>التموضع (Positioning):</strong> وكالة ميديا متميزة بجودة ممتازة (Premium Media Partner).</p>
-                        <p><strong>الهدف SMART:</strong> الحصول على 10 عقود سنوية جديدة مع شركات ومطاعم خلال الـ 90 يوماً القادمة.</p>
-                        <p><strong>القنوات التسويقية:</strong> إنستجرام وتيك توك لعرض الأعمال، ولينكد إن للتواصل المباشر مع أصحاب الأعمال.</p>
-                    </div>
-                `,
-                notes: `
-                    <strong>مناقشة جماعية:</strong>
-                    <br>اطلب من الطلاب تحليل دراسة الحالة دي وتطبيقها على أي مشروع تاني يحبوه (مثلا محل حلويات أو تطبيق توصيل) كتمهيد للنشاط الجماعي والواجب.
-                `
-            },
-            {
-                title: "النشاط العملي (Activity)",
-                content: `
-                    <div class="marketing-tip-box" style="background: rgba(79, 172, 254, 0.1); border-right-color: var(--accent-secondary);">
-                        <h4 style="color: var(--accent-secondary);"><i class="fa-solid fa-people-group"></i> ورشة عمل جماعية: تقسيم الطلاب لمجموعات</h4>
-                        <p style="margin-top: 0.5rem; font-size: 1.1rem;">كل مجموعة هتختار مشروع (أو تستخدم مولد الأفكار في الدليل الدراسي) وتعمل عليه الخطوات التالية:</p>
-                        <ul style="margin-top: 1rem; gap: 0.5rem;">
-                            <li>دراسة سريعة للجمهور المستهدف والـ Persona.</li>
-                            <li>عمل تحليل SWOT مبسط ومختصر للمشروع.</li>
-                            <li>صياغة الميزة التنافسية الـ USP وعبارة التموضع للبراند.</li>
-                            <li>كتابة هدفين ذكيين SMART Goals للشهور القادمة.</li>
-                            <li>اختيار قنوات التسويق المناسبة مع تبرير الاختيار.</li>
-                        </ul>
-                        <p style="margin-top: 1rem; font-weight: bold; color: var(--accent-secondary);">كل مجموعة هتعرض شغلها قدام باقي الدفعة في خلال 5 دقائق بعد انتهاء الوقت.</p>
-                    </div>
-                `,
-                notes: `
-                    <strong>إدارة النشاط في الكلاس:</strong>
-                    <br>1. قسم الطلاب لمجموعات من 3 لـ 5 أفراد.
-                    <br>2. اديهم وقت عملي 20 دقيقة للتحضير والمناقشة وكتابة الأفكار.
-                    <br>3. لف على المجموعات وساعدهم في صياغة الأهداف وتحديد الـ USP بدقة وتأكد إنهم فاهمين الخطوات.
-                `
-            },
-            {
-                title: "الملخص والواجب العملي",
-                content: `
-                    <p style="font-size: 1.25rem; font-weight: bold; color: var(--accent-primary); margin-bottom: 1rem;">أهم نقاط خرجنا بيها النهاردة:</p>
-                    <ul style="gap: 0.5rem; margin-bottom: 1.5rem;">
-                        <li>التسويق الناجح بيبدأ بالتفكير والاستراتيجية مش بمجرد إعلان ممول عشوائي.</li>
-                        <li>دراسة السوق والمنافسين بتوفر عليك الوقت والميزانية وبتوريك الفرص.</li>
-                        <li>مصفوفة SWOT والـ USP والتموضع هم أساس قوتك التنافسية في السوق.</li>
-                        <li>أهدافك لازم تكون ذكية ومقاسة ومحددة بوقت (SMART) عشان تعرف تقيس نجاحك.</li>
-                    </ul>
-                    <div class="marketing-tip-box" style="border-right-color: var(--accent-warning); background: rgba(245,158,11,0.08);">
-                        <h4 style="color: var(--accent-warning);"><i class="fa-solid fa-pencil"></i> الواجب العملي (Homework):</h4>
-                        اختر أي مشروع حقيقي أو افتراضي، وابدأ جهز استراتيجيته التسويقية الكاملة في ملف منظم (اسم المشروع، دراسة السوق، تحليل المنافسين، SWOT، الـ USP، التموضع، 3 أهداف SMART، وقنوات التسويق المناسبة).
-                        <br><strong>نصيحة:</strong> استخدم لوحة إعداد الواجب العملي في التبويب التاني لكتابة الواجب وتحميله فوراً!
-                    </div>
-                `,
-                notes: `
-                    <strong>الختام:</strong>
-                    <br>1. أكد على الطلاب أهمية تسليم الواجب في الميعاد المحدد عشان ده اللي هيقيس مدى استيعابهم للمادة العلمية.
-                    <br>2. أشكر الطلاب على وقتهم وتفاعلهم الممتاز في السيشن الثالثة.
-                `
-            }
-        ];
-
-        let currentSlideIndex = 0;
-        let currentAppMode = 'presentation'; // 'presentation' or 'study-guide'
-
         // Initialize App
         document.addEventListener('DOMContentLoaded', () => {
-            loadSlide(currentSlideIndex);
             updateSwotBuilder();
+            initTocNavigation();
         });
 
-        // Navigation Functions
-        function loadSlide(index) {
-            currentSlideIndex = index;
-            const slide = slidesData[index];
-            const slideCard = document.getElementById('activeSlideCard');
-            const noteDrawer = document.getElementById('drawerContent');
+        // Smooth scroll + active state for horizontal TOC
+        function initTocNavigation() {
+            const tocLinks = document.querySelectorAll('.content-toc a');
+            const sections = document.querySelectorAll('.guide-section');
 
-            // Render Slide Content
-            slideCard.innerHTML = `
-                <div class="slide-header">
-                    <h2>${slide.title}</h2>
-                    <span class="slide-indicator">Slide ${index + 1}</span>
-                </div>
-                <div class="slide-body">
-                    ${slide.content}
-                </div>
-            `;
-
-            // Render Speaker Notes
-            noteDrawer.innerHTML = slide.notes;
-
-            // Sync Sidebar navigation highlight
-            const sidebarItems = document.querySelectorAll('.sidebar-list .sidebar-item');
-            sidebarItems.forEach((item, i) => {
-                if (i === index) {
-                    item.classList.add('active');
-                    item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                } else {
-                    item.classList.remove('active');
-                }
+            tocLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(link.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
             });
 
-            // Update Indicators and buttons
-            document.getElementById('slideNumberIndicator').textContent = `${index + 1} / ${slidesData.length}`;
-            document.getElementById('prevSlideBtn').disabled = (index === 0);
-            document.getElementById('nextSlideBtn').disabled = (index === slidesData.length - 1);
-        }
-
-        function goToSlide(index) {
-            // If in study guide mode, scroll to the corresponding section instead of loading slide
-            if (currentAppMode === 'study-guide') {
-                const section = document.getElementById(`guide-sec-${index}`);
-                if (section) {
-                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                
-                // Highlight sidebar item manually
-                const sidebarItems = document.querySelectorAll('.sidebar-list .sidebar-item');
-                sidebarItems.forEach((item, i) => {
-                    if (i === index) item.classList.add('active');
-                    else item.classList.remove('active');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        tocLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                        });
+                    }
                 });
-            } else {
-                loadSlide(index);
-            }
-            // Close mobile sidebar on selection
-            if (window.innerWidth <= 768) {
-                document.getElementById('appSidebar').classList.remove('mobile-open');
-            }
-        }
+            }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
 
-        function changeSlide(direction) {
-            const nextIndex = currentSlideIndex + direction;
-            if (nextIndex >= 0 && nextIndex < slidesData.length) {
-                loadSlide(nextIndex);
-            }
-        }
-
-        // Keyboard navigation (Arrow keys)
-        document.addEventListener('keydown', (e) => {
-            if (currentAppMode === 'presentation') {
-                if (e.key === 'ArrowLeft') {
-                    changeSlide(1); // RTL reading layout, next slide is ArrowLeft
-                } else if (e.key === 'ArrowRight') {
-                    changeSlide(-1); // prev slide is ArrowRight
-                }
-            }
-        });
-
-        // App View Mode switching logic (Slides vs Study Guide)
-        function toggleAppMode() {
-            const presView = document.getElementById('presentationView');
-            const guideView = document.getElementById('studyGuideView');
-            const btnText = document.getElementById('modeBtnText');
-            const icon = document.querySelector('#modeSwitchBtn i');
-
-            if (currentAppMode === 'presentation') {
-                currentAppMode = 'study-guide';
-                presView.style.display = 'none';
-                guideView.style.display = 'flex';
-                btnText.textContent = "طريقة عرض الدراسة";
-                icon.className = "fa-solid fa-book-open-reader";
-                
-                // Set sidebar click behaviors to scroll
-                goToSlide(currentSlideIndex);
-            } else {
-                currentAppMode = 'presentation';
-                presView.style.display = 'flex';
-                guideView.style.display = 'none';
-                btnText.textContent = "طريقة عرض السلايدات";
-                icon.className = "fa-solid fa-chalkboard-user";
-                
-                loadSlide(currentSlideIndex);
-            }
+            sections.forEach(sec => observer.observe(sec));
         }
 
         // Theme Toggle (Dark / Light)
@@ -2298,24 +1677,6 @@
                 icon.className = "fa-solid fa-sun";
             } else {
                 icon.className = "fa-solid fa-moon";
-            }
-        }
-
-        // Mobile Sidebar Toggle helper
-        function toggleMobileSidebar() {
-            const sidebar = document.getElementById('appSidebar');
-            sidebar.classList.toggle('mobile-open');
-        }
-
-        // Notes drawer drawer functionality
-        function toggleDrawer() {
-            const content = document.getElementById('drawerContent');
-            const chevron = document.getElementById('drawerChevron');
-            content.classList.toggle('open');
-            if (content.classList.contains('open')) {
-                chevron.className = "fa-solid fa-chevron-up";
-            } else {
-                chevron.className = "fa-solid fa-chevron-down";
             }
         }
 
